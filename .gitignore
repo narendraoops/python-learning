@@ -1,0 +1,9 @@
+# Python cache files
+__pycache__/
+*.pyc
+
+# Virtual environment (day 2)
+.venv/
+
+# API Keys and Secrets (day 2) - never commit these to version control
+.env
