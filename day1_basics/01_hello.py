@@ -68,5 +68,5 @@ div = int(n1) / int(n2)
 print(type(div))
 print(f"Division: {div}")
 print(f"Division: {div:.2f}")    # 1.67
-
+                                                                                                                                                                                                                                                                                                                                                                                                                           
 # # endregion
