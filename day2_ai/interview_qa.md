@@ -172,3 +172,21 @@ Fairness, reliability and safety, privacy and security, inclusiveness, transpare
 | Deployment | Named model instance in an Azure OpenAI resource |
 | TPM | Tokens-per-minute quota (a rate limit) |
 | Managed identity | Keyless authentication between Azure services |
+
+
+## 2b. Files, JSON and REST APIs ✅ (Lesson 2)
+
+**How do you call a REST API in Python?**
+With the `requests` package: `requests.get(url, timeout=10)` or `requests.post(url, json=data, headers=headers, timeout=10)`. Then `response.raise_for_status()` to fail on 4xx/5xx errors, and `response.json()` to turn the body into a dictionary. I always set a timeout and catch `requests.exceptions.RequestException`.
+
+**How do you work with JSON in Python?**
+The built-in `json` module: `json.dumps` / `json.loads` for strings, `json.dump` / `json.load` for files. JSON objects become dictionaries, arrays become lists, `true`/`false` become `True`/`False`, and `null` becomes `None`.
+
+**Why use `with open(...)` for files?**
+It closes the file automatically, even if an error happens, like `using` in C#.
+
+**What do 401 and 429 mean when calling an AI API?**
+401: the API key is missing or wrong. 429: the rate limit (TPM / RPM quota) was hit, so wait and retry with backoff.
+
+**Why use an SDK instead of raw HTTP calls?**
+The SDK handles headers, authentication, JSON building, response parsing and retries. Raw HTTP is useful for understanding what happens underneath, or when no SDK exists.

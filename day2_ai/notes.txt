@@ -1,0 +1,3 @@
+Python learning notes
+Lesson 2: files and JSON
+This line was appended

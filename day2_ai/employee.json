@@ -1,0 +1,12 @@
+{
+  "name": "Narendra",
+  "role": "Tech Lead",
+  "years": 16,
+  "skills": [
+    "C#",
+    "Azure",
+    "Python"
+  ],
+  "is_certified": true,
+  "manager": null
+}
