@@ -75,6 +75,45 @@ Retrieval-Augmented Generation: first retrieve relevant documents (usually by em
 
 ## 4. Calling an LLM 🔜 (Lesson 3)
 
+**What did you build?**
+A Python app that calls an Azure OpenAI deployment (`gpt-5.4-nano`) with the `openai` SDK's `AzureOpenAI` client, reading the endpoint, key, deployment name and API version from a `.env` file. It includes a terminal chatbot that keeps the conversation history.
+
+**What do you need before calling Azure OpenAI?**
+A subscription, a resource group, an Azure OpenAI resource, and a model deployment. In code: the endpoint, a key (or Entra ID token), the deployment name, and the API version.
+
+**What's the difference between an ARM deployment and a model deployment?**
+An ARM deployment is the record of creating Azure resources. A model deployment is a configured model inside an Azure OpenAI resource; code calls it by name.
+
+**What are the system, user and assistant roles?**
+System sets behaviour, rules and format. User is the person's input. Assistant is the model's earlier replies.
+
+**Does the model remember the conversation?**
+No, the API is stateless. The app keeps a history list and sends it with every request. Input tokens therefore grow each turn: in my chatbot, three short messages went from 81 to 244 tokens per turn.
+
+**How do you handle long conversations?**
+Keep the last N messages, summarise older ones, or use RAG. In a multi-user app, store history per session in a database or cache.
+
+**What's in the response?**
+`choices[0].message.content` (the answer), `finish_reason` (`stop`, `length` or `content_filter`) and `usage` (prompt and completion tokens, which is what you're billed for).
+
+**What is `max_completion_tokens`, and the risk with reasoning models?**
+A cap on output tokens. With reasoning models, hidden reasoning tokens count towards it, so a low cap can produce an empty or cut-off answer.
+
+**Does every model support temperature?**
+No, support varies by model. My `gpt-5.4-nano` deployment accepted it, but some reasoning models only allow the default. Handle `BadRequestError` (HTTP 400) in code.
+
+**What do TPM and RPM mean on a deployment?**
+Tokens and requests per minute, the deployment's rate limits. My deployment had 11K TPM and 11 RPM. Going over either returns HTTP 429.
+
+**Why does Azure give two keys?**
+To rotate keys without downtime: switch to Key 2, regenerate Key 1.
+
+**How would you secure access in production?**
+No keys: a managed identity with the Cognitive Services OpenAI User role. If keys can't be avoided, store them in Key Vault and read them through a managed identity.
+
+**How did you control costs?**
+The smallest suitable model, a low TPM limit, a budget with alerts at 50%, 80% and 100%, and a dedicated resource group to delete at the end.
+
 **What are the system, user and assistant roles?**
 Each message in a chat request has a role. **System** sets the model's behaviour and rules ("You are a helpful banking assistant"). **User** is the person's input. **Assistant** is the model's earlier replies.
 

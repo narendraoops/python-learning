@@ -34,7 +34,7 @@
 |---|---|---|---|---|
 | 1 | Project setup | Virtual environment (`venv`), `pip`, `requirements.txt`, `.env` for API keys | — | ✅ |
 | 2 | Files, JSON and REST APIs | Reading and writing files, `json` module, `requests` library | `01_files_json.py`, `02_api_call.py` | ✅ |
-| 3 | Calling an LLM | Prompt, system message, response; Ollama (local) and/or Azure OpenAI | `03_chatbot.py` | ⬜ |
+| 3 | Calling an LLM | Prompt, system message, response; Ollama (local) and/or Azure OpenAI | `03_chatbot.py` | ✅ |
 | 4 | Embeddings | Turning text into vectors, comparing them, finding the closest answer | `04_embeddings.py` | ⬜ |
 | 5 | Interview practice | Answering common Python questions out loud | `interview_qa.md` | ⬜ |
 
